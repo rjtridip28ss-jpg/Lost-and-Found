@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhattadev University — Lost &amp; Found Noticeboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <div class="emblem"><img src="assets/bhattadev-logo.png" alt="Bhattadev University, Bajali official emblem"></div>
+    <div class="titles">
+      <p class="bn">ভট্টদেৱ বিশ্ববিদ্যালয়, বজালী</p>
+      <p class="en">Bhattadev University, Bajali</p>
+      <p class="tag">A Public State University established by upgrading Bajali College under Assam Act No. XXXVI of 2017</p>
+    </div>
+  </div>
+</header>
+<div class="strip">Campus Lost &amp; Found Noticeboard — Digitized</div>
+
+<section class="hero">
+  <h1>Lost something? Found something?</h1>
+  <p>This board works just like the noticeboard outside the admin block — except it never runs out of pins. Post what you've lost or found, and the campus finds it for you.</p>
+  <div class="pin-illustration">
+    <span class="chip" id="lostCountChip">0 lost items posted</span>
+    <span class="chip" id="foundCountChip">0 found items posted</span>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button data-tab="browse" class="active">Browse board</button>
+  <button data-tab="reportLost">Report lost item</button>
+  <button data-tab="reportFound">Report found item</button>
+</nav>
+
+<main>
+
+  <!-- BROWSE PANEL -->
+  <section class="panel active" id="panel-browse">
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search by item name, place, or description…">
+      <select id="filterType">
+        <option value="all">Lost + Found</option>
+        <option value="lost">Lost only</option>
+        <option value="found">Found only</option>
+      </select>
+      <select id="filterCategory">
+        <option value="all">All categories</option>
+        <option value="ID Card">ID Card</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Bag">Bag</option>
+        <option value="Bottle/Tiffin">Bottle / Tiffin</option>
+        <option value="Books/Stationery">Books / Stationery</option>
+        <option value="Keys">Keys</option>
+        <option value="Jewellery">Jewellery</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Other">Other</option>
+      </select>
+      <select id="filterStatus">
+        <option value="open">Unresolved</option>
+        <option value="all">All statuses</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+    <p class="count-note" id="resultsNote">Loading board…</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- REPORT LOST PANEL -->
+  <section class="panel" id="panel-reportLost">
+    <div class="form-card">
+      <h2>Report a lost item</h2>
+      <p class="sub">Pin a note to the board so someone who finds it can reach you.</p>
+      <form id="lostForm" novalidate>
+        <div class="field">
+          <label>Item name</label>
+          <input type="text" name="name" required placeholder="e.g. Blue water bottle">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Category</label>
+            <select name="category" required>
+              <option value="ID Card">ID Card</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Bag">Bag</option>
+              <option value="Bottle/Tiffin">Bottle / Tiffin</option>
+              <option value="Books/Stationery">Books / Stationery</option>
+              <option value="Keys">Keys</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date lost</label>
+            <input type="date" name="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Where did you last see it?</label>
+          <input type="text" name="location" required placeholder="e.g. Near library, 2nd floor">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea name="description" placeholder="Colour, brand, any marks that help identify it"></textarea>
+        </div>
+        <div class="field">
+          <label>Photo (optional)</label>
+          <div class="file-row">
+            <input type="file" name="photo" accept="image/*">
+            <img class="preview">
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Your name</label>
+            <input type="text" name="poster" required placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Contact (phone / email)</label>
+            <input type="text" name="contact" required placeholder="For people to reach you">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Pin to the board</button>
+        <p class="form-msg" id="lostMsg"></p>
+      </form>
+      <p class="contact-note">This board is shared with everyone on campus — your posting, including the contact info you enter, will be visible to all students and staff who open this page.</p>
+    </div>
+  </section>
+
+  <!-- REPORT FOUND PANEL -->
+  <section class="panel" id="panel-reportFound">
+    <div class="form-card">
+      <h2>Report a found item</h2>
+      <p class="sub">Thank you for turning it in. A note here helps the owner find you fast.</p>
+      <form id="foundForm" novalidate>
+        <div class="field">
+          <label>Item name</label>
+          <input type="text" name="name" required placeholder="e.g. Student ID card">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Category</label>
+            <select name="category" required>
+              <option value="ID Card">ID Card</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Bag">Bag</option>
+              <option value="Bottle/Tiffin">Bottle / Tiffin</option>
+              <option value="Books/Stationery">Books / Stationery</option>
+              <option value="Keys">Keys</option>
+              <option value="Jewellery">Jewellery</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date found</label>
+            <input type="date" name="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Where did you find it?</label>
+          <input type="text" name="location" required placeholder="e.g. Bus stand, main gate">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea name="description" placeholder="Colour, brand, any marks that help identify it"></textarea>
+        </div>
+        <div class="field">
+          <label>Photo (optional)</label>
+          <div class="file-row">
+            <input type="file" name="photo" accept="image/*">
+            <img class="preview">
+          </div>
+        </div>
+        <div class="field">
+          <label>Where is it kept now?</label>
+          <input type="text" name="keptAt" required placeholder="e.g. Handed to security office / library desk">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Your name</label>
+            <input type="text" name="poster" required placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Contact (phone / email)</label>
+            <input type="text" name="contact" required placeholder="For the owner to reach you">
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Pin to the board</button>
+        <p class="form-msg" id="foundMsg"></p>
+      </form>
+      <p class="contact-note">This board is shared with everyone on campus — your posting, including the contact info you enter, will be visible to all students and staff who open this page.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>Bhattadev University, Bajali · Lost &amp; Found Noticeboard · Built for campus use</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
